@@ -1,9 +1,22 @@
+import 'dotenv/config';
+
 import express from 'express';
 const app = express();
 
 
 import helmet from 'helmet';
 app.use(helmet());
+
+
+import session from 'express-session';
+app.use(session({
+    secret: process.env.SESSION_KEY,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        secure: false,
+    }
+}));
 
 
 import { rateLimit } from 'express-rate-limit';
@@ -28,8 +41,16 @@ const authenticationLimiter = rateLimit({
 app.use('/auth', authenticationLimiter);
 
 
+/*
+app.get('/session-test', (req, res) => {
+    
+    req.session.visits = (req.session.visits || 0) + 1;
 
-
+    res.send({
+        visits: req.session.visits
+    });
+});
+*/
 
 app.get('/', (req, res) => {
     res.send({ data: 'Auth node.js server is running' });
