@@ -1,0 +1,24 @@
+{
+  "name": "auth-nodejs",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SGyldenkvist/auth-nodejs.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/SGyldenkvist/auth-nodejs/issues"
+  },
+  "homepage": "https://github.com/SGyldenkvist/auth-nodejs#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
