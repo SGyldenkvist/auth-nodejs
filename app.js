@@ -3,6 +3,8 @@ import 'dotenv/config';
 import express from 'express';
 const app = express();
 
+app.use(express.json());
+
 
 import helmet from 'helmet';
 app.use(helmet());
@@ -51,6 +53,13 @@ app.get('/session-test', (req, res) => {
     });
 });
 */
+
+
+import authRouter from './routers/authRouter.js';
+app.use(authRouter);
+
+import sessionRouter from './routers/sessionRouter.js';
+app.use(sessionRouter);
 
 app.get('/', (req, res) => {
     res.send({ data: 'Auth node.js server is running' });
