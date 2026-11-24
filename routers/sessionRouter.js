@@ -11,6 +11,8 @@ const users = [
     }
 ];
 
+// ===== Login ===== 
+
 router.post('/auth/login', async (req, res) => {
     const { email, password } = req.body ?? {};
 
@@ -33,8 +35,24 @@ router.post('/auth/login', async (req, res) => {
 
     //res.send({ data: 'Login route works' });
     req.session.userId = foundUser.id;
-    
+
     res.send({ data: 'Login successful' });
 });
+
+
+
+// ===== Logout =====
+router.post('/auth/logout', (req, res) => {
+    req.session.destroy((err) => {
+        if (err) {
+            return res.status(500).send({ data: 'Logout failed'})
+        }
+
+        res.clearCookie('connect.sid');
+
+        res.send({ data: 'Logout successful'});
+    });
+});
+
 
 export default router;
