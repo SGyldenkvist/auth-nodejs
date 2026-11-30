@@ -3,8 +3,14 @@
     import Home from './pages/Home/Home.svelte';
     import Login from './pages/Login/Login.svelte';
     import Dashboard from './pages/Dashboard/Dashboard.svelte';
+    import { onMount } from 'svelte';
+    import { checkAuthentication, isAuthenticated } from './stores/authenticationStore.js';
 
     const url = "";
+
+    onMount(async () => {
+      await checkAuthentication();
+    });
 
 </script>
 
@@ -15,6 +21,8 @@
     <Link to="/login">Login</Link>
     <Link to="/dashboard">Dashboard</Link>
   </nav>
+
+  <p>Authenticated: {$isAuthenticated}</p>
 
   <div>
     <Route path="/"><Home /></Route>

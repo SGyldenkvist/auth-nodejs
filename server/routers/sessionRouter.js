@@ -54,5 +54,14 @@ router.post('/auth/logout', (req, res) => {
     });
 });
 
+// ====== Session status ======
+router.get('/auth/status', (req, res) => {
+    if (!req.session.userId) {
+        return res.send({ data: { isAuthenticated: false }});
+    }
+
+    res.send({ data: { isAuthenticated: true }});
+});
+
 
 export default router;

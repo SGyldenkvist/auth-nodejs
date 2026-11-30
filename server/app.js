@@ -46,7 +46,7 @@ const authenticationLimiter = rateLimit({
     ipv6Subnet: 56
 });
 
-app.use('/auth', authenticationLimiter);
+app.use('/auth/login', authenticationLimiter);
 
 
 /*
