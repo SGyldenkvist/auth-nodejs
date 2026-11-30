@@ -6,6 +6,7 @@
     import { onMount } from 'svelte';
     import { checkAuthentication, isAuthenticated } from './stores/authenticationStore.js';
     import { fetchPost } from './util/fetch.js';
+    import PrivateRoute from './components/PrivateRoute.svelte';
 
     const url = "";
 
@@ -24,13 +25,15 @@
 
   <nav>
     <Link to="/">Home</Link>
-    <Link to="/login">Login</Link>
-    <Link to="/dashboard">Dashboard</Link>
 
-    {#if $isAuthenticated}
+    {#if $isAuthenticated === true}
+      <Link to="/dashboard">Dashboard</Link>
       <button onclick={logout}>Logout</button>
+    {:else if $isAuthenticated === false}
+      <Link to="/login">Login</Link>
     {/if}
     
+
   </nav>
 
   <p>Authenticated: {$isAuthenticated}</p>
@@ -38,7 +41,12 @@
   <div>
     <Route path="/"><Home /></Route>
     <Route path="/login"><Login /></Route>
-    <Route path="/dashboard"><Dashboard /></Route>
+    
+    <Route path="/dashboard">
+      <PrivateRoute>
+        <Dashboard />
+      </PrivateRoute>
+    </Route>
 
   </div>
 </Router>

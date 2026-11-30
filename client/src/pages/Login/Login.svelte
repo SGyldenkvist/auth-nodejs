@@ -1,6 +1,7 @@
 <script>
     import { fetchPost } from '../../util/fetch.js';
-    import { checkAuthentication } from '../../stores/authenticationStore.js';
+    import { checkAuthentication, isAuthenticated } from '../../stores/authenticationStore.js';
+    import { navigate } from 'svelte-routing';
 
     let email = $state('');
     let password = $state('');
@@ -11,7 +12,13 @@
         const result = await fetchPost('/auth/login', { email, password});
         message = result.data;
         await checkAuthentication();
-    }
+
+        if ($isAuthenticated === true){
+            navigate('/dashboard', { replave: true});
+        } else {
+            password = '';
+        };
+    };
 </script>
 
 <h1>Login</h1>
