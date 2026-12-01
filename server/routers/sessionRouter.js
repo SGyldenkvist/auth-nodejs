@@ -5,23 +5,19 @@ import { sendWelcomeEmail } from '../util/emailUtil.js';
 
 const router = Router();
 
-/*
-const users = [
-    {
-        id: 1,
-        email: 'test@example.com',
-        passwordHash: await hashPassword('hunter12')
-    }
-];
-*/
-
 // ===== Signup =====
+
 router.post('/auth/signup', async (req, res) => {
     const { email, password } = req.body ?? {};
 
     if (typeof email !== 'string' || typeof password !== 'string' || !email || !password) {
         return res.status(400).send({ data: 'Email and password are required' });
     }
+    
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return res.status(400).send({ data: 'Invalid email address' });
+    }
+
     if (password.length < 8) {
         return res.status(400).send({ data: 'Password must contain at least 8 characters' });
     }
@@ -30,8 +26,8 @@ router.post('/auth/signup', async (req, res) => {
         return res.status(400).send({ data: 'Password is too long' });
     }
 
-    const exixtingUser = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
-    if (exixtingUser) {
+    const existingUser = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
+    if (existingUser) {
         return res.status(409).send({ data: 'Email is already registered'});
     }
 
@@ -58,13 +54,15 @@ router.post('/auth/login', async (req, res) => {
         return res.status(400).send({ data: 'Email and password are required' });
     }
 
-    //const foundUser = users.find((user) => user.email === email);
+    if (Buffer.byteLength(password, 'utf8') > 72) {
+        return res.status(401).send({ data: 'Invalid email or password' });
+    }
+
     const foundUser = db.prepare('SELECT id, password_hash FROM users WHERE email = ?').get(email);
     if (!foundUser){
         return res.status(401).send({ data: 'Invalid email or password'});
     }
 
-    //const isPasswordValid = await comparePassword(password, foundUser.passwordHash);
     const isPasswordValid = await comparePassword(password, foundUser.password_hash);
     if (!isPasswordValid){
         return res.status(401).send({
@@ -72,16 +70,21 @@ router.post('/auth/login', async (req, res) => {
         });
     }
 
+    req.session.regenerate((err) => {
+        if (err) {
+            return res.status(500).send({ data: 'Login failed'});
+        }
 
-    //res.send({ data: 'Login route works' });
-    req.session.userId = foundUser.id;
+        req.session.userId = foundUser.id;
 
-    res.send({ data: 'Login successful' });
+        res.send({ data: 'Login successful' });
+    });
+
 });
 
 
-
 // ===== Logout =====
+
 router.post('/auth/logout', (req, res) => {
     req.session.destroy((err) => {
         if (err) {
@@ -95,6 +98,7 @@ router.post('/auth/logout', (req, res) => {
 });
 
 // ====== Session status ======
+
 router.get('/auth/status', (req, res) => {
     if (!req.session.userId) {
         return res.send({ data: { isAuthenticated: false }});

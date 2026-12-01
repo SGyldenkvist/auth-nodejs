@@ -33,7 +33,10 @@ const limiter = rateLimit({
     limit: 100,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
-    ipv6Subnet: 56
+    ipv6Subnet: 56,
+    message: {
+        data: 'Too many requests. Please try again later.'
+    }
 });
 app.use(limiter);
 
@@ -43,22 +46,12 @@ const authenticationLimiter = rateLimit({
     limit: 5,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
-    ipv6Subnet: 56
+    ipv6Subnet: 56,
+    message: {
+        data: 'Too many login attempts. Please try again later.'
+    }
 });
-
 app.use('/auth/login', authenticationLimiter);
-
-
-/*
-app.get('/session-test', (req, res) => {
-    
-    req.session.visits = (req.session.visits || 0) + 1;
-
-    res.send({
-        visits: req.session.visits
-    });
-});
-*/
 
 
 import authRouter from './routers/authRouter.js';
@@ -69,6 +62,10 @@ app.use(sessionRouter);
 
 app.get('/', (req, res) => {
     res.send({ data: 'Auth node.js server is running' });
+});
+
+app.all("/{*splat}", (req, res) => {
+    res.status(404).send({ data: "The route doesn't exist" });
 });
 
 
