@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { hashPassword, comparePassword } from '../util/passwordUtil.js';
 import db from '../database/connection.js';
+import { sendWelcomeEmail } from '../util/emailUtil.js';
 
 const router = Router();
 
@@ -37,6 +38,10 @@ router.post('/auth/signup', async (req, res) => {
     const passwordHash = await hashPassword(password);
     
     db.prepare('INSERT INTO users (email, password_hash) VALUES (?, ?)').run(email, passwordHash);
+
+    sendWelcomeEmail(email).catch((error) => {
+        console.error('Failed to send welcome email: ', error.message);
+    });
 
     
     res.status(201).send({ data: 'Account created successfully'});
