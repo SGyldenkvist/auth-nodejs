@@ -75,7 +75,7 @@ p {
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
-  border-inline: 1px solid var(--border);
+  /* border-inline: 1px solid var(--border);*/
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -90,11 +90,40 @@ nav {
   border-bottom: 1px solid var(--border);
 }
 
-nav a {
+nav a, nav button {
   color: var(--accent);
   text-decoration: none;
 }
 
-nav a:hover {
+nav button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+nav a:hover, nav button:hover {
   text-decoration: underline;
+}   
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 300px;
+  max-width: 90%;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.auth-form input, .auth-form button {
+  padding: 8px;
+  font: inherit;
+  
+}
+
+.auth-form button {
+  cursor: pointer;
 }

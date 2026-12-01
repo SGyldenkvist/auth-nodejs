@@ -11,7 +11,7 @@ function isAuthenticated(req, res, next) {
 }
 
 router.get('/auth/dashboard', isAuthenticated, (req, res) => {
-    res.send({ data: 'Secret dashboard' });
+    res.send({ data: 'Welcome to the dashboard. This is protected content, only accessible when logged in.' });
 });
 
 

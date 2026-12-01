@@ -49,7 +49,6 @@
 
   </nav>
 
-  <p>Authenticated: {$isAuthenticated}</p>
 
   <div>
     <Route path="/"><Home /></Route>

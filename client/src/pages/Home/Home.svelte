@@ -1,14 +1,14 @@
+
 <script>
-    import { onMount } from 'svelte';
-    import { fetchGet } from '../../util/fetch.js';
-
-    let message = $state('');
-
-    onMount(async () => {
-        message = (await fetchGet('/')).data;
-    });
+    import { isAuthenticated } from '../../stores/authenticationStore.js';
+    
 </script>
 
 <h1>Home</h1>
-<p>Welcome to my website</p>
-<p>{message}</p>
+<p>Welcome to my fullstack auth system</p><br>
+
+{#if $isAuthenticated === true}
+    <p>You are successfully logged in.</p>
+{:else if $isAuthenticated === false}
+    <p>Log in or sign up to get started.</p>
+{/if}

@@ -3,9 +3,10 @@
     import  {fetchGet } from '../../util/fetch.js';
 
     let message = $state('');
-onMount(async () => {
-    message = (await fetchGet('/auth/dashboard')).data;
-});
+
+    onMount(async () => {
+        message = (await fetchGet('/auth/dashboard')).data;
+    });
 
 </script>
 <h1>Dashboard</h1>

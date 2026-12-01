@@ -24,10 +24,13 @@
 
 <h1>Login</h1>
 
-<label for="email">Email</label>
-<input id="email" type="email" bind:value={email}>
+<div class="auth-form">
 
-<label for="password">Password</label>
-<input id="password" type="password" bind:value={password}>
+    <label for="email">Email</label>
+    <input id="email" type="email" bind:value={email}>
 
-<button onclick={login}>Login</button>
+    <label for="password">Password</label>
+    <input id="password" type="password" bind:value={password}>
+
+    <button onclick={login}>Login</button>
+</div>

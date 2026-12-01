@@ -29,7 +29,7 @@
                 toastr.warning('Account created. Please log in.');
                 navigate('/login', { replace: true });
             }
-            
+
         } else {
             toastr.error(result.data);
             password = '';
@@ -41,13 +41,18 @@
 
 <h1>Sign up</h1>
 
-<label for="email">Email</label>
-<input id="email" type="email" bind:value={email}>
+<div class="auth-form">
 
-<label for="password">Password</label>
-<input id="password" type="password" bind:value={password}>
+    <label for="email">Email</label>
+    <input id="email" type="email" bind:value={email}>
 
-<lable for="confirmPassword">Confirm password</lable>
-<input id="confirmPassword" type="password" bind:value={confirmPassword}>
+    <label for="password">Password</label>
+    <input id="password" type="password" bind:value={password}>
 
-<button onclick={signup}>Sign up</button>
+    <lable for="confirmPassword">Confirm password</lable>
+    <input id="confirmPassword" type="password" bind:value={confirmPassword}>
+
+    <button onclick={signup}>Sign up</button>
+
+</div>
+
