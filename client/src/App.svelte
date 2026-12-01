@@ -7,16 +7,27 @@
     import { checkAuthentication, isAuthenticated } from './stores/authenticationStore.js';
     import { fetchPost } from './util/fetch.js';
     import PrivateRoute from './components/PrivateRoute.svelte';
+    import toastr from 'toastr';
 
-    const url = "";
+    const url = '';
 
     onMount(async () => {
       await checkAuthentication();
     });
 
     async function logout() {
-      await fetchPost('/auth/logout', {});
+      const result = await fetchPost('/auth/logout', {});
       await checkAuthentication();
+
+      if ($isAuthenticated === false && result.data === 'Logout successful'){
+        toastr.success(result.data);
+      } else {
+        toastr.error('Logout failed');
+      }
+
+     
+
+      
     };
 
 </script>
