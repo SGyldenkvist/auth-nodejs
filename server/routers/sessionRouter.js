@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { comparePassword } from '../util/passwordUtil.js';
+import { hashPassword, comparePassword } from '../util/passwordUtil.js';
 import db from '../database/connection.js';
 
 const router = Router();
@@ -13,6 +13,35 @@ const users = [
     }
 ];
 */
+
+// ===== Signup =====
+router.post('/auth/signup', async (req, res) => {
+    const { email, password } = req.body ?? {};
+
+    if (typeof email !== 'string' || typeof password !== 'string' || !email || !password) {
+        return res.status(400).send({ data: 'Email and password are required' });
+    }
+    if (password.length < 8) {
+        return res.status(400).send({ data: 'Password must contain at least 8 characters' });
+    }
+
+    if (Buffer.byteLength(password, 'utf8') > 72) {
+        return res.status(400).send({ data: 'Password is too long' });
+    }
+
+    const exixtingUser = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
+    if (exixtingUser) {
+        return res.status(409).send({ data: 'Email is already registered'});
+    }
+
+    const passwordHash = await hashPassword(password);
+    
+    db.prepare('INSERT INTO users (email, password_hash) VALUES (?, ?)').run(email, passwordHash);
+
+    
+    res.status(201).send({ data: 'Account created successfully'});
+
+})
 
 
 // ===== Login ===== 
